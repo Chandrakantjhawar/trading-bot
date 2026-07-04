@@ -1,0 +1,33 @@
+# ─── Environment / Secrets ───
+.env
+.env.*
+!.env.example
+
+# ─── Python ───
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+
+# ─── Virtual environments ───
+venv/
+.venv/
+env/
+
+# ─── Logs (generated at runtime) ───
+logs/
+!logs/trading_bot.log
+
+# ─── IDE ───
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── OS ───
+.DS_Store
+Thumbs.db

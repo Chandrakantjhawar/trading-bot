@@ -1,0 +1,109 @@
+2026-07-03 20:08:11 | ERROR    | __main__ | Unhandled exception in CLI
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 143, in place
+    _print_request_summary(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\project\trading_bot\cli.py", line 271, in _print_request_summary
+    console.print(table)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 1678, in print
+    with self:
+         ^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 864, in __exit__
+    self._exit_buffer()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 822, in _exit_buffer
+    self._check_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 2019, in _check_buffer
+    self._write_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 2055, in _write_buffer
+    legacy_windows_render(buffer, LegacyWindowsTerm(self.file))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_windows_renderer.py", line 17, in legacy_windows_render
+    term.write_styled(text, style)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_win32_console.py", line 441, in write_styled
+    self.write_text(text)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_win32_console.py", line 402, in write_text
+    self.write(text)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4cb' in position 3: character maps to <undefined>
+2026-07-04 11:49:01 | INFO     | bot.orders | Order attempt: symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None stop=None
+2026-07-04 11:49:01 | INFO     | bot.client | API request: GET /fapi/v1/exchangeInfo | params={}
+2026-07-04 11:49:03 | INFO     | bot.client | API response: GET /fapi/v1/exchangeInfo | status=200 | latency=2111.3ms | body={"timezone":"UTC","serverTime":1782996629839,"futuresType":"U_MARGINED","rateLimits":[{"rateLimitType":"REQUEST_WEIGHT","interval":"MINUTE","intervalNum":1,"limit":6000},{"rateLimitType":"ORDERS","interval":"MINUTE","intervalNum":1,"limit":1200},{"rateLimitType":"ORDERS","interval":"SECOND","intervalNum":10,"limit":300}],"exchangeFilters":[],"assets":[{"asset":"USDT","marginAvailable":true,"autoAssetExchange":"-100"},{"asset":"BTC","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"BNB","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"ETH","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"USDC","marginAvailable":true,"autoAssetExchange":"-0.10000000"},{"asset":"FDUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"BNFCR","marginAvailable":true,"autoAssetExchange":"-5000"},{"asset":"BFUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"PIPPIN","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"B2","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"USD1","marginAvailable":true,"autoAssetExchange":"-1001"},{"asset":"U","marginAvailable":true,"autoAssetExchange":"-5000"}],"symbols":[{"symbol":"BTCUSDT","pair":"BTCUSDT","contractType":"PERPETUAL","deliveryDate":4133404802000,"onboardDate":1569398400000,"status":"TRADING","maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","baseAsset":"BTC","quoteAsset":"USDT","marginAsset":"USDT","pricePrecision":2,"quantityPrecision":4,"baseAssetPrecision":8,"quotePrecision":8,"underlyingType":"COIN","underlyingSubType":[],"triggerProtect":"0.0500","liquidationFee":"0.020000","marketTakeBound":"0.30","maxMoveOrderLimit":1000,"filters":[{"tickSize":"0.10","minPrice":"261.10","filterType":"PRICE_FILTER","maxPrice":"809484"},{"stepSize":"0.0001","filterType":"LOT_SIZE","minQty":"0.0001","maxQty":"1000"},{"minQty":"0.0001","filterType":"MARKET_LOT_SIZE","stepSize":"0.0001","maxQty":"120"},{"limit":10000,"filterType":"MAX_NUM_ORDERS"},{"filte
+2026-07-04 11:49:03 | DEBUG    | bot.validators | Symbol 'BTCUSDT' validated — filters loaded.
+2026-07-04 11:49:03 | INFO     | bot.client | API request: POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.0010', 'timestamp': 1783145943697, 'recvWindow': 5000, 'signature': '***REDACTED***'}
+2026-07-04 11:49:03 | INFO     | bot.client | API response: POST /fapi/v1/order | status=400 | latency=181.3ms | body={"code":-1021,"msg":"Timestamp for this request is outside of the recvWindow."}
+2026-07-04 11:49:03 | ERROR    | bot.client | Binance error on /fapi/v1/order: code=-1021 msg=Timestamp for this request is outside of the recvWindow.
+2026-07-04 11:49:03 | ERROR    | bot.orders | Order FAILED: symbol=BTCUSDT side=BUY type=MARKET
+2026-07-04 11:49:40 | INFO     | bot.orders | Order attempt: symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None stop=None
+2026-07-04 11:49:40 | INFO     | bot.client | API request: GET /fapi/v1/exchangeInfo | params={}
+2026-07-04 11:49:40 | INFO     | bot.client | API response: GET /fapi/v1/exchangeInfo | status=200 | latency=470.1ms | body={"timezone":"UTC","serverTime":1782996098809,"futuresType":"U_MARGINED","rateLimits":[{"rateLimitType":"REQUEST_WEIGHT","interval":"MINUTE","intervalNum":1,"limit":6000},{"rateLimitType":"ORDERS","interval":"MINUTE","intervalNum":1,"limit":1200},{"rateLimitType":"ORDERS","interval":"SECOND","intervalNum":10,"limit":300}],"exchangeFilters":[],"assets":[{"asset":"USDT","marginAvailable":true,"autoAssetExchange":"-100"},{"asset":"BTC","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"BNB","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"ETH","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"USDC","marginAvailable":true,"autoAssetExchange":"-0.10000000"},{"asset":"FDUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"BNFCR","marginAvailable":true,"autoAssetExchange":"-5000"},{"asset":"BFUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"PIPPIN","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"B2","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"USD1","marginAvailable":true,"autoAssetExchange":"-1001"},{"asset":"U","marginAvailable":true,"autoAssetExchange":"-5000"}],"symbols":[{"symbol":"BTCUSDT","pair":"BTCUSDT","contractType":"PERPETUAL","deliveryDate":4133404802000,"onboardDate":1569398400000,"status":"TRADING","maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","baseAsset":"BTC","quoteAsset":"USDT","marginAsset":"USDT","pricePrecision":2,"quantityPrecision":4,"baseAssetPrecision":8,"quotePrecision":8,"underlyingType":"COIN","underlyingSubType":[],"triggerProtect":"0.0500","liquidationFee":"0.020000","marketTakeBound":"0.30","maxMoveOrderLimit":1000,"filters":[{"minPrice":"261.10","filterType":"PRICE_FILTER","tickSize":"0.10","maxPrice":"809484"},{"stepSize":"0.0001","minQty":"0.0001","maxQty":"1000","filterType":"LOT_SIZE"},{"filterType":"MARKET_LOT_SIZE","minQty":"0.0001","stepSize":"0.0001","maxQty":"120"},{"filterType":"MAX_NUM_ORDERS","limit":10000},{"notio
+2026-07-04 11:49:40 | DEBUG    | bot.validators | Symbol 'BTCUSDT' validated — filters loaded.
+2026-07-04 11:49:40 | INFO     | bot.client | API request: POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.0010', 'timestamp': 1783145980876, 'recvWindow': 60000, 'signature': '***REDACTED***'}
+2026-07-04 11:49:41 | INFO     | bot.client | API response: POST /fapi/v1/order | status=200 | latency=244.6ms | body={"orderId":18889267069,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"DZOIV73oC7KhgUlAv8CFbD","price":"0.00","origQty":"0.0010","executedQty":"0.0000","cumQty":"0.0000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1783145986114}
+2026-07-04 11:49:41 | INFO     | bot.orders | Order SUCCESS: orderId=18889267069 symbol=BTCUSDT status=NEW executedQty=0.0000 avgPrice=0
+2026-07-04 11:49:41 | ERROR    | __main__ | Unhandled exception in CLI
+Traceback (most recent call last):
+  File "D:\project\trading_bot\cli.py", line 170, in place
+    console.print(
+    ~~~~~~~~~~~~~^
+        Panel(
+        ^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 1678, in print
+    with self:
+         ^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 864, in __exit__
+    self._exit_buffer()
+    ~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 822, in _exit_buffer
+    self._check_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 2019, in _check_buffer
+    self._write_buffer()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\console.py", line 2055, in _write_buffer
+    legacy_windows_render(buffer, LegacyWindowsTerm(self.file))
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_windows_renderer.py", line 17, in legacy_windows_render
+    term.write_styled(text, style)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_win32_console.py", line 441, in write_styled
+    self.write_text(text)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "D:\project\trading_bot\venv\Lib\site-packages\rich\_win32_console.py", line 402, in write_text
+    self.write(text)
+    ~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2714' in position 0: character maps to <undefined>
+2026-07-04 11:51:28 | INFO     | bot.orders | Order attempt: symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=None stop=None
+2026-07-04 11:51:28 | INFO     | bot.client | API request: GET /fapi/v1/exchangeInfo | params={}
+2026-07-04 11:51:30 | INFO     | bot.client | API response: GET /fapi/v1/exchangeInfo | status=200 | latency=1333.1ms | body={"timezone":"UTC","serverTime":1782996629839,"futuresType":"U_MARGINED","rateLimits":[{"rateLimitType":"REQUEST_WEIGHT","interval":"MINUTE","intervalNum":1,"limit":6000},{"rateLimitType":"ORDERS","interval":"MINUTE","intervalNum":1,"limit":1200},{"rateLimitType":"ORDERS","interval":"SECOND","intervalNum":10,"limit":300}],"exchangeFilters":[],"assets":[{"asset":"USDT","marginAvailable":true,"autoAssetExchange":"-100"},{"asset":"BTC","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"BNB","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"ETH","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"USDC","marginAvailable":true,"autoAssetExchange":"-0.10000000"},{"asset":"FDUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"BNFCR","marginAvailable":true,"autoAssetExchange":"-5000"},{"asset":"BFUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"PIPPIN","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"B2","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"USD1","marginAvailable":true,"autoAssetExchange":"-1001"},{"asset":"U","marginAvailable":true,"autoAssetExchange":"-5000"}],"symbols":[{"symbol":"BTCUSDT","pair":"BTCUSDT","contractType":"PERPETUAL","deliveryDate":4133404802000,"onboardDate":1569398400000,"status":"TRADING","maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","baseAsset":"BTC","quoteAsset":"USDT","marginAsset":"USDT","pricePrecision":2,"quantityPrecision":4,"baseAssetPrecision":8,"quotePrecision":8,"underlyingType":"COIN","underlyingSubType":[],"triggerProtect":"0.0500","liquidationFee":"0.020000","marketTakeBound":"0.30","maxMoveOrderLimit":1000,"filters":[{"tickSize":"0.10","minPrice":"261.10","filterType":"PRICE_FILTER","maxPrice":"809484"},{"stepSize":"0.0001","filterType":"LOT_SIZE","minQty":"0.0001","maxQty":"1000"},{"minQty":"0.0001","filterType":"MARKET_LOT_SIZE","stepSize":"0.0001","maxQty":"120"},{"limit":10000,"filterType":"MAX_NUM_ORDERS"},{"filte
+2026-07-04 11:51:30 | DEBUG    | bot.validators | Symbol 'BTCUSDT' validated — filters loaded.
+2026-07-04 11:51:30 | INFO     | bot.client | API request: POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.0010', 'timestamp': 1783146090129, 'recvWindow': 60000, 'signature': '***REDACTED***'}
+2026-07-04 11:51:30 | INFO     | bot.client | API response: POST /fapi/v1/order | status=200 | latency=272.2ms | body={"orderId":18889533706,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"W4brnArNWrKnkZ6GRSVgtJ","price":"0.00","origQty":"0.0010","executedQty":"0.0000","cumQty":"0.0000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1783146095360}
+2026-07-04 11:51:30 | INFO     | bot.orders | Order SUCCESS: orderId=18889533706 symbol=BTCUSDT status=NEW executedQty=0.0000 avgPrice=0
+2026-07-04 11:51:44 | INFO     | bot.orders | Order attempt: symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=150000 stop=None
+2026-07-04 11:51:44 | INFO     | bot.client | API request: GET /fapi/v1/exchangeInfo | params={}
+2026-07-04 11:51:44 | INFO     | bot.client | API response: GET /fapi/v1/exchangeInfo | status=200 | latency=353.7ms | body={"timezone":"UTC","serverTime":1782996098809,"futuresType":"U_MARGINED","rateLimits":[{"rateLimitType":"REQUEST_WEIGHT","interval":"MINUTE","intervalNum":1,"limit":6000},{"rateLimitType":"ORDERS","interval":"MINUTE","intervalNum":1,"limit":1200},{"rateLimitType":"ORDERS","interval":"SECOND","intervalNum":10,"limit":300}],"exchangeFilters":[],"assets":[{"asset":"USDT","marginAvailable":true,"autoAssetExchange":"-100"},{"asset":"BTC","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"BNB","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"ETH","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"USDC","marginAvailable":true,"autoAssetExchange":"-0.10000000"},{"asset":"FDUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"BNFCR","marginAvailable":true,"autoAssetExchange":"-5000"},{"asset":"BFUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"PIPPIN","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"B2","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"USD1","marginAvailable":true,"autoAssetExchange":"-1001"},{"asset":"U","marginAvailable":true,"autoAssetExchange":"-5000"}],"symbols":[{"symbol":"BTCUSDT","pair":"BTCUSDT","contractType":"PERPETUAL","deliveryDate":4133404802000,"onboardDate":1569398400000,"status":"TRADING","maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","baseAsset":"BTC","quoteAsset":"USDT","marginAsset":"USDT","pricePrecision":2,"quantityPrecision":4,"baseAssetPrecision":8,"quotePrecision":8,"underlyingType":"COIN","underlyingSubType":[],"triggerProtect":"0.0500","liquidationFee":"0.020000","marketTakeBound":"0.30","maxMoveOrderLimit":1000,"filters":[{"minPrice":"261.10","filterType":"PRICE_FILTER","tickSize":"0.10","maxPrice":"809484"},{"stepSize":"0.0001","minQty":"0.0001","maxQty":"1000","filterType":"LOT_SIZE"},{"filterType":"MARKET_LOT_SIZE","minQty":"0.0001","stepSize":"0.0001","maxQty":"120"},{"filterType":"MAX_NUM_ORDERS","limit":10000},{"notio
+2026-07-04 11:51:44 | DEBUG    | bot.validators | Symbol 'BTCUSDT' validated — filters loaded.
+2026-07-04 11:51:44 | INFO     | bot.client | API request: POST /fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.0010', 'price': '150000.00', 'timeInForce': 'GTC', 'timestamp': 1783146104488, 'recvWindow': 60000, 'signature': '***REDACTED***'}
+2026-07-04 11:51:44 | INFO     | bot.client | API response: POST /fapi/v1/order | status=200 | latency=307.7ms | body={"orderId":18889565551,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"PRbZwsElllFBgGMaihLzoS","price":"150000.00","origQty":"0.0010","executedQty":"0.0000","cumQty":"0.0000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"SELL","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1783146109721}
+2026-07-04 11:51:44 | INFO     | bot.orders | Order SUCCESS: orderId=18889565551 symbol=BTCUSDT status=NEW executedQty=0.0000 avgPrice=0
+2026-07-04 11:55:44 | INFO     | bot.orders | Order attempt: symbol=BTCUSDT side=BUY type=LIMIT qty=0.001 price=None stop=None
+2026-07-04 11:55:44 | INFO     | bot.client | API request: GET /fapi/v1/exchangeInfo | params={}
+2026-07-04 11:55:46 | INFO     | bot.client | API response: GET /fapi/v1/exchangeInfo | status=200 | latency=1405.2ms | body={"timezone":"UTC","serverTime":1782996098809,"futuresType":"U_MARGINED","rateLimits":[{"rateLimitType":"REQUEST_WEIGHT","interval":"MINUTE","intervalNum":1,"limit":6000},{"rateLimitType":"ORDERS","interval":"MINUTE","intervalNum":1,"limit":1200},{"rateLimitType":"ORDERS","interval":"SECOND","intervalNum":10,"limit":300}],"exchangeFilters":[],"assets":[{"asset":"USDT","marginAvailable":true,"autoAssetExchange":"-100"},{"asset":"BTC","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"BNB","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"ETH","marginAvailable":true,"autoAssetExchange":"-0.00100000"},{"asset":"USDC","marginAvailable":true,"autoAssetExchange":"-0.10000000"},{"asset":"FDUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"BNFCR","marginAvailable":true,"autoAssetExchange":"-5000"},{"asset":"BFUSD","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"PIPPIN","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"B2","marginAvailable":true,"autoAssetExchange":"0"},{"asset":"USD1","marginAvailable":true,"autoAssetExchange":"-1001"},{"asset":"U","marginAvailable":true,"autoAssetExchange":"-5000"}],"symbols":[{"symbol":"BTCUSDT","pair":"BTCUSDT","contractType":"PERPETUAL","deliveryDate":4133404802000,"onboardDate":1569398400000,"status":"TRADING","maintMarginPercent":"2.5000","requiredMarginPercent":"5.0000","baseAsset":"BTC","quoteAsset":"USDT","marginAsset":"USDT","pricePrecision":2,"quantityPrecision":4,"baseAssetPrecision":8,"quotePrecision":8,"underlyingType":"COIN","underlyingSubType":[],"triggerProtect":"0.0500","liquidationFee":"0.020000","marketTakeBound":"0.30","maxMoveOrderLimit":1000,"filters":[{"minPrice":"261.10","filterType":"PRICE_FILTER","tickSize":"0.10","maxPrice":"809484"},{"stepSize":"0.0001","minQty":"0.0001","maxQty":"1000","filterType":"LOT_SIZE"},{"filterType":"MARKET_LOT_SIZE","minQty":"0.0001","stepSize":"0.0001","maxQty":"120"},{"filterType":"MAX_NUM_ORDERS","limit":10000},{"notio
+2026-07-04 11:55:46 | DEBUG    | bot.validators | Symbol 'BTCUSDT' validated — filters loaded.
